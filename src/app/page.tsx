@@ -482,8 +482,8 @@ export default function HomePage() {
       <section id="blog" className="blog wrap">
         <div className="work-head" style={{ marginBottom: "0" }}>
           <RevealLines lines={["Engineering insights,", "tips & strategy"]} className="display" />
-          <Link href="/services" className="see-all">
-            Explore services <span>&rarr;</span>
+          <Link href="/blog" className="see-all">
+            All articles <span>&rarr;</span>
           </Link>
         </div>
 
@@ -509,9 +509,14 @@ export default function HomePage() {
 
       {/* 13. FAQ ACCORDION */}
       <section id="faq" className="faq wrap">
-        <RevealLines lines={["Everything you", "need to know"]} className="display" />
+        <div style={{ position: "sticky", top: "18vh" }}>
+          <RevealLines lines={["Everything you", "need to know"]} className="display" />
+          <Link href="/faq" className="see-all" style={{ marginTop: "28px" }}>
+            View all FAQs <span>&rarr;</span>
+          </Link>
+        </div>
         <div className="faq-list">
-          {FAQS.map((item, idx) => (
+          {FAQS.slice(0, 6).map((item, idx) => (
             <details key={idx} className="qa glass" open={idx === 0}>
               <summary>
                 <span>{item.q}</span>

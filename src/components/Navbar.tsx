@@ -84,17 +84,25 @@ export default function Navbar() {
               </button>
 
               <Link
-                href="/#process"
-                onMouseEnter={() => setOpenMenu(null)}
-              >
-                Process
-              </Link>
-              <Link
                 href="/about"
                 aria-current={pathname === "/about" ? "page" : undefined}
                 onMouseEnter={() => setOpenMenu(null)}
               >
                 About
+              </Link>
+              <Link
+                href="/blog"
+                aria-current={pathname.startsWith("/blog") ? "page" : undefined}
+                onMouseEnter={() => setOpenMenu(null)}
+              >
+                Blog
+              </Link>
+              <Link
+                href="/faq"
+                aria-current={pathname === "/faq" ? "page" : undefined}
+                onMouseEnter={() => setOpenMenu(null)}
+              >
+                FAQ
               </Link>
               <Link
                 href="/contact"
@@ -262,6 +270,12 @@ export default function Navbar() {
           </Link>
           <Link href="/about" onClick={() => setMobileOpen(false)}>
             About
+          </Link>
+          <Link href="/blog" onClick={() => setMobileOpen(false)}>
+            Blog
+          </Link>
+          <Link href="/faq" onClick={() => setMobileOpen(false)}>
+            FAQ
           </Link>
           <Link href="/contact" onClick={() => setMobileOpen(false)}>
             Contact

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Rethink_Sans } from "next/font/google";
 import "./globals.css";
 import LiquidEngine from "@/components/LiquidEngine";
+import PageLoader from "@/components/PageLoader";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingDock from "@/components/FloatingDock";
@@ -34,6 +35,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
+        <PageLoader />
         <LiquidEngine />
         <Navbar />
         <main id="top" className="flex-1">

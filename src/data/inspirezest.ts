@@ -616,62 +616,297 @@ export const TESTIMONIALS = [
   },
 ];
 
-export const INSIGHTS = [
+export interface BlogPostSection {
+  heading: string;
+  body: string[];
+  bullets?: string[];
+}
+
+export interface BlogPost {
+  slug: string;
+  tag: "Web Engineering" | "AI Integration" | "Brand & SEO" | "Enterprise Systems" | "E-Commerce" | "Mobile Apps";
+  title: string;
+  excerpt: string;
+  date: string;
+  readTime: string;
+  author: string;
+  image: string;
+  featured?: boolean;
+  sections: BlogPostSection[];
+}
+
+export interface FaqItem {
+  category: "Web & Apps" | "AI & ERP" | "Pricing & Timelines" | "SEO & Branding" | "Support & Offices";
+  q: string;
+  a: string;
+}
+
+export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "why-nextjs-architecture-converts-better",
     tag: "Web Engineering",
     title: "Why High-Speed Next.js Architecture Converts Better Than Legacy Templates",
     excerpt:
       "Slow load times silently kill enquiries. Learn how clean component engineering, edge caching, and immediate above-the-fold clarity lift conversion rates.",
-    date: "InspireZest Insights",
+    date: "November 2026",
     readTime: "4 min",
+    author: "InspireZest Engineering",
     image: "/images/ecom1.jpg",
-    href: "/services#web-development",
+    featured: true,
+    sections: [
+      {
+        heading: "Speed is the first impression your brand makes",
+        body: [
+          "Most business websites lose prospective customers before the hero headline even finishes rendering. Heavy template themes, unoptimized multi-megabyte assets, and bloated JavaScript bundles force mobile visitors to wait three to six seconds on cellular connections.",
+          "At InspireZest Technologies, we build marketing websites and web applications on Next.js App Router, React, and TypeScript—eliminating unused template overhead so pages render instantly and stay responsive under load.",
+        ],
+      },
+      {
+        heading: "What changes when you move off bloated templates",
+        body: [
+          "Replacing generic themes with clean, modular engineering improves both user perception and search rankings.",
+        ],
+        bullets: [
+          "Sub-second First Contentful Paint via pre-rendered static & server routes",
+          "Zero layout shifts and smooth 60fps GSAP scroll choreography",
+          "Cleaner semantic HTML and structured metadata for Google indexing",
+          "Tailored lead capture flows instead of generic contact widgets",
+        ],
+      },
+      {
+        heading: "Built to convert, not just look good in screenshots",
+        body: [
+          "Every layout decision should support an action: booking a discovery call, messaging on WhatsApp, or requesting a custom quote. Combining instant performance with clear visual hierarchy turns passive visitors into qualified enquiries.",
+        ],
+      },
+    ],
   },
   {
+    slug: "practical-ai-workflows-for-businesses",
     tag: "AI Integration",
     title: "Practical AI Workflows That Streamline Real Business Operations",
     excerpt:
       "Beyond buzzwords: how custom AI assistants, automated lead triage, and ERP connectors save teams hours every single week.",
-    date: "InspireZest Insights",
+    date: "November 2026",
     readTime: "5 min",
+    author: "InspireZest AI Team",
     image: "/images/web3.jpg",
-    href: "/services#ai-integrations",
+    sections: [
+      {
+        heading: "Moving past AI hype to measurable ROI",
+        body: [
+          "Artificial intelligence only creates value when it fits naturally into the tools your team already uses. Standalone demos rarely survive daily operations—connected workflows do.",
+          "Our engineering team integrates LLM capabilities directly into customer portals, booking engines, and Python/Django backends so repetitive tasks happen automatically.",
+        ],
+      },
+      {
+        heading: "High-impact AI use cases we deploy",
+        body: [
+          "Across healthcare clinics, retail storefronts, and service enterprises in India and the UAE, three patterns consistently deliver immediate returns:",
+        ],
+        bullets: [
+          "24/7 context-aware customer support & appointment qualification bots",
+          "Automated invoice, order, and document extraction fed directly into your ERP",
+          "Smart CRM lead scoring that routes hot inquiries straight to your sales team",
+          "Natural-language internal search over SOPs, catalogs, and client records",
+        ],
+      },
+    ],
   },
   {
+    slug: "brand-identity-and-local-seo-dominance",
     tag: "Brand & SEO",
     title: "Pairing Timeless Brand Identity With Local & Global Search Dominance",
     excerpt:
       "Why cohesive branding paired with technical SEO and structured Google Ads outperforms disconnected agency campaigns.",
-    date: "InspireZest Insights",
+    date: "October 2026",
     readTime: "4 min",
+    author: "InspireZest Growth Studio",
     image: "/images/brand20.jpg",
-    href: "/services#digital-marketing",
+    sections: [
+      {
+        heading: "Traffic without trust wastes your ad budget",
+        body: [
+          "Running Google Ads or ranking on page one only pays off when visitors trust what they see within three seconds of landing. Inconsistent logos, mismatched typography, and outdated landing pages drive bounce rates up and increase cost-per-acquisition.",
+          "When your brand identity, website experience, technical SEO, and paid search campaigns are built by one unified team, every click compounds.",
+        ],
+      },
+      {
+        heading: "Our integrated search & brand formula",
+        body: [
+          "We pair crisp visual design with disciplined search engineering:",
+        ],
+        bullets: [
+          "Memorable logo marks & visual systems tailored to your market positioning",
+          "Clean URL architecture, schema markup, and fast Core Web Vitals",
+          "High-intent local SEO across Kerala, India & Abu Dhabi / UAE service regions",
+          "Conversion-tracked Google Search & Display campaigns focused on lowering CPA",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "custom-erp-vs-off-the-shelf-software",
+    tag: "Enterprise Systems",
+    title: "Custom ERP vs. Off-the-Shelf Software: When Off-the-Shelf Breaks Down",
+    excerpt:
+      "As teams scale, rigid SaaS subscriptions and disconnected spreadsheets create operational drag. Here is how to tell when custom software pays for itself.",
+    date: "October 2026",
+    readTime: "5 min",
+    author: "InspireZest Systems",
+    image: "/images/web_dev2.jpg",
+    sections: [
+      {
+        heading: "Signs your business has outgrown spreadsheets",
+        body: [
+          "Off-the-shelf tools work well at the start, but fast-growing operations quickly hit friction: per-seat licensing fees climbing every month, manual CSV exports between billing and inventory, and rigid approval flows that don't match how your team actually works.",
+        ],
+      },
+      {
+        heading: "Why custom Python & React portals scale cleanly",
+        body: [
+          "A bespoke ERP built around your exact rules puts inventory, HR, billing, client portals, and management dashboards under one secure roof—with zero recurring per-user tax.",
+        ],
+        bullets: [
+          "Role-based access tailored to branch managers, finance, and field staff",
+          "Automated GST/VAT invoicing and multi-branch reporting across India & UAE",
+          "Seamless API bridges to WhatsApp, payment gateways, and accounting tools",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ecommerce-checkout-optimization-india-uae",
+    tag: "E-Commerce",
+    title: "Reducing Cart Drop-Off Across Indian & UAE E-Commerce Storefronts",
+    excerpt:
+      "Practical UX and payment gateway improvements that turn mobile browsers into completed orders on custom online stores.",
+    date: "September 2026",
+    readTime: "4 min",
+    author: "InspireZest Commerce",
+    image: "/images/ecom1.jpg",
+    sections: [
+      {
+        heading: "Friction in the last 30 seconds costs the sale",
+        body: [
+          "Shoppers in India and the UAE predominantly browse and buy on mobile devices. Forced account creation, slow page transitions between cart and payment, and unclear delivery timelines cause up to 70% of carts to be abandoned.",
+        ],
+      },
+      {
+        heading: "Essential fixes for higher conversion",
+        body: [
+          "Across our custom e-commerce builds like Winskart, streamlined mobile-first checkout flows consistently outperform multi-page legacy checkouts.",
+        ],
+        bullets: [
+          "Guest checkout with instant phone/OTP or one-tap address auto-fill",
+          "Native Razorpay, UPI, Stripe, and regional UAE card/wallet integrations",
+          "Transparent shipping estimates and WhatsApp order confirmation updates",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "mobile-app-ux-patterns-that-retain-users",
+    tag: "Mobile Apps",
+    title: "Mobile App UX Patterns That Turn First-Time Installs Into Daily Users",
+    excerpt:
+      "Great mobile apps feel effortless in one hand. Explore the navigation, performance, and onboarding choices behind sticky iOS and Android products.",
+    date: "September 2026",
+    readTime: "4 min",
+    author: "InspireZest Mobile Team",
+    image: "/images/web4.jpg",
+    sections: [
+      {
+        heading: "First-minute clarity beats feature overload",
+        body: [
+          "Users decide whether to keep a mobile app within its first session. Long registration walls and cluttered menus drive immediate uninstalls. Progressive onboarding lets people experience core value right away.",
+        ],
+      },
+      {
+        heading: "Core principles we engineer into every mobile release",
+        body: [
+          "Whether building cross-platform Flutter apps or dedicated native experiences, we focus on tactile responsiveness:",
+        ],
+        bullets: [
+          "Thumb-friendly bottom navigation and predictable gesture feedback",
+          "Optimistic UI updates and graceful offline caching on weak networks",
+          "Relevant, non-intrusive push notifications tied to real user actions",
+        ],
+      },
+    ],
   },
 ];
 
-export const FAQS = [
+export const INSIGHTS = BLOG_POSTS.slice(0, 3).map((post) => ({
+  slug: post.slug,
+  tag: post.tag,
+  title: post.title,
+  excerpt: post.excerpt,
+  date: post.date,
+  readTime: post.readTime,
+  image: post.image,
+  href: `/blog/${post.slug}`,
+}));
+
+export const FAQS: FaqItem[] = [
   {
+    category: "Pricing & Timelines",
     q: "How long does it take to build a website or web application?",
     a: "Rapid-launch custom websites typically ship within 2 to 4 weeks. Complex e-commerce platforms, custom ERPs, mobile applications, and deep AI integrations run 4 to 10 weeks depending on scope. We define clear milestones upfront and deliver on time.",
   },
   {
+    category: "Web & Apps",
     q: "What technologies does InspireZest build with?",
-    a: "We select the best modern stack for each goal—using React, Next.js, TypeScript, and Tailwind CSS for ultra-fast frontends, Python (Django & Flask) for scalable APIs and enterprise backends, and Flutter or native tooling for mobile apps.",
+    a: "We select the best modern stack for each goal—using React, Next.js, TypeScript, and Tailwind CSS for ultra-fast frontends, Python (Django & Flask) for scalable APIs and enterprise backends, and Flutter or native tooling for iOS and Android apps.",
   },
   {
+    category: "AI & ERP",
     q: "Can you integrate AI directly into our existing software or website?",
     a: "Yes. Our AI team builds bespoke integrations—from 24/7 intelligent customer support assistants and lead qualification bots to automated document processing and analytics workflows tailored to your business.",
   },
   {
+    category: "Support & Offices",
     q: "Do you work with clients outside Kollam and Kerala?",
     a: "Absolutely. While our India headquarters is in Kollam, Kerala, we operate a branch office in Mussafah, Abu Dhabi (UAE) and serve clients across India, the Middle East, and internationally.",
   },
   {
+    category: "SEO & Branding",
     q: "Do you offer branding, SEO, and ongoing support after launch?",
     a: "Yes. Beyond web and software engineering, we provide complete logo & brand identity design, technical SEO, Google Ads management, social media marketing, and ongoing maintenance so your digital presence continues to grow.",
   },
   {
+    category: "Support & Offices",
     q: "Are you a government-recognized technology company?",
     a: "Yes. InspireZest Technologies Pvt. Ltd. is a DPIIT-recognized startup under Startup India, registered with Kerala Startup Mission (KSUM) and MSME, and operates as a registered private limited entity.",
+  },
+  {
+    category: "Pricing & Timelines",
+    q: "What is the difference between Lane 1 (Rapid Launch) and Lane 2 (Bespoke Enterprise)?",
+    a: "Both lanes are 100% custom-designed and never templated. Lane 1 uses AI-accelerated exploration and modern Next.js architecture to launch high-converting business sites in 2–4 weeks. Lane 2 is built for full-scale custom software, ERPs, multi-vendor e-commerce, mobile apps, and deep AI pipelines.",
+  },
+  {
+    category: "Web & Apps",
+    q: "Do you build custom e-commerce websites with Indian and UAE payment gateways?",
+    a: "Yes. We engineer custom e-commerce storefronts with full support for Razorpay, UPI, Stripe, Tabby/Tamara, and UAE merchant gateways, complete with automated inventory, invoicing, and WhatsApp order notifications.",
+  },
+  {
+    category: "AI & ERP",
+    q: "Can InspireZest build a custom ERP or CRM tailored to our exact workflow?",
+    a: "Yes. We specialize in custom ERP and CRM platforms using Python (Django/Flask) and React—covering inventory, billing, HR, role-based branch portals, and third-party API connectors built around how your business operates.",
+  },
+  {
+    category: "SEO & Branding",
+    q: "How do you approach logo design and complete brand identity?",
+    a: "Every logo project starts with researching your market, competitors, and target audience. We deliver original vector logos (SVG, AI, PDF, PNG), typography guidelines, color systems, and brand collateral ready for digital and print.",
+  },
+  {
+    category: "SEO & Branding",
+    q: "Can you manage our Google Ads and improve our Google Search rankings?",
+    a: "Yes. Our digital marketing specialists handle technical on-page SEO, local search optimization, keyword research, ad copywriting, landing page optimization, and conversion tracking to maximize ROI and lower cost-per-acquisition.",
+  },
+  {
+    category: "Support & Offices",
+    q: "Will we be able to update content ourselves, and what happens after launch?",
+    a: "Every project includes clean content management, full documentation, and onboarding training. After launch, we remain available via dedicated support plans, WhatsApp, email, and scheduled SLA maintenance.",
   },
 ];
