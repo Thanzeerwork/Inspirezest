@@ -111,7 +111,7 @@ export default function LiquidEngine() {
     const ctx = gsap.context(() => {
       if (prefersReduced) {
         document.querySelectorAll("[data-scrub-words] .w").forEach((el) => {
-          (el as HTMLElement).style.color = "#f5f5f7";
+          (el as HTMLElement).style.opacity = "1";
         });
         document.querySelectorAll(".g-underline").forEach((el) => el.classList.add("on"));
         return;
@@ -188,24 +188,25 @@ export default function LiquidEngine() {
         }
       });
 
-      // Word-by-word scroll scrub (theme-aware)
-      const getScrubColor = () =>
-        getComputedStyle(document.documentElement).getPropertyValue("--scrub-active").trim() || "#f5f5f7";
-
+      // Word-by-word scroll scrub (animates opacity so CSS --ink handles theme color natively)
       document.querySelectorAll("[data-scrub-words]").forEach((container) => {
         const words = container.querySelectorAll(".w");
         if (words.length) {
-          gsap.to(words, {
-            color: getScrubColor,
-            ease: "none",
-            stagger: 0.12,
-            scrollTrigger: {
-              trigger: container,
-              start: "top 82%",
-              end: "bottom 50%",
-              scrub: 0.4,
-            },
-          });
+          gsap.fromTo(
+            words,
+            { opacity: 0.18 },
+            {
+              opacity: 1,
+              ease: "none",
+              stagger: 0.12,
+              scrollTrigger: {
+                trigger: container,
+                start: "top 82%",
+                end: "bottom 50%",
+                scrub: 0.4,
+              },
+            }
+          );
         }
       });
 
@@ -443,28 +444,7 @@ export default function LiquidEngine() {
       };
     }
 
-    // Sync scrub colors when user toggles Light/Dark theme
-    const themeObserver = new MutationObserver(() => {
-      ScrollTrigger.refresh();
-      const activeColor =
-        getComputedStyle(document.documentElement).getPropertyValue("--scrub-active").trim() || "#f5f5f7";
-      const mutedColor =
-        getComputedStyle(document.documentElement).getPropertyValue("--scrub-muted").trim() || "#f5f5f729";
-      document.querySelectorAll("[data-scrub-words]").forEach((container) => {
-        const rect = container.getBoundingClientRect();
-        const isPast = rect.top < window.innerHeight * 0.65;
-        container.querySelectorAll(".w").forEach((w) => {
-          (w as HTMLElement).style.color = isPast ? activeColor : mutedColor;
-        });
-      });
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-
     return () => {
-      themeObserver.disconnect();
       cancelAnimationFrame(rafCursor);
       cancelAnimationFrame(rafMarquee);
       cancelAnimationFrame(rafLens);
