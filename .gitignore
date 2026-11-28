@@ -1,0 +1,24 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build outputs
+/.next/
+/out/
+/build
+
+# Environment & logs
+.env*
+*.log
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+
+# Local crawl & reference artifacts
+/assets/
+/crawled_data/
+/reference_site/
+/crawler.py
