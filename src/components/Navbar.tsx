@@ -53,7 +53,7 @@ export default function Navbar() {
         <div className="nav-wrap">
           <div className="nav-pill glass">
             <Link href="/" className="nav-logo" aria-label="InspireZest Technologies Home">
-              <BrandLogo />
+              <BrandLogo variant="nav" />
             </Link>
 
             <nav className="nav-links" aria-label="Primary Navigation">

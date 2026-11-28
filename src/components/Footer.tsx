@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="foot-top">
           <div className="foot-brand">
             <Link href="/" aria-label="InspireZest Technologies Home" style={{ display: "inline-flex", alignItems: "center" }}>
-              <BrandLogo />
+              <BrandLogo variant="footer" />
             </Link>
             <p className="foot-name">
               InspireZest Technologies <span>Pvt. Ltd.</span>

@@ -31,10 +31,19 @@ export default function HomePage() {
       {/* 1. HERO SECTION */}
       <section id="hero" className="hero">
         <div className="hero-media" data-hero-media="">
-          <div className="hero-glow" />
-          <div className="hero-grid" />
+          <video
+            className="hero-video"
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/media/hero-poster.webp"
+          >
+            <source src="/media/hero-cinematic.webm" type="video/webm" />
+            <source src="/media/hero-cinematic.mp4" type="video/mp4" />
+          </video>
+          <div className="hero-shade" aria-hidden="true" />
         </div>
-        <div className="hero-shade" aria-hidden="true" />
 
         <div className="hero-inner">
           <div className="chip glass hero-in" style={{ "--di": 0 } as React.CSSProperties}>
