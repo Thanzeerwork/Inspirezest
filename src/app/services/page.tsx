@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import RevealLines from "@/components/RevealLines";
 import CtaSection from "@/components/CtaSection";
+import { TechStackLogoLoop } from "@/components/BrandLogoLoop";
 import { SERVICES, TECH_STACK } from "@/data/inspirezest";
 import { Check } from "lucide-react";
 
@@ -114,6 +115,9 @@ export default function ServicesPage() {
             >
               Engineered on proven modern foundations.
             </h2>
+            <div style={{ marginBottom: "28px" }}>
+              <TechStackLogoLoop />
+            </div>
             <div className="g-grid-4">
               {TECH_STACK.map((tech) => (
                 <div

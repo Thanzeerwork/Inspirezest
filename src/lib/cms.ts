@@ -11,12 +11,6 @@ import {
   type ProjectItem,
 } from "@/data/inspirezest";
 
-import {
-  DEFAULT_GALAXY_CONFIG,
-  sanitizeGalaxyConfig,
-  type GalaxyConfig,
-} from "@/lib/galaxy-config";
-
 export type EnquiryStatus = "New" | "In Progress" | "Converted" | "Archived";
 
 export interface EnquiryItem {
@@ -54,7 +48,6 @@ export interface CmsData {
   faqs: FaqItem[];
   testimonials: TestimonialItem[];
   settings: SiteSettings;
-  galaxy: GalaxyConfig;
 }
 
 const DATA_DIR = path.join(process.cwd(), "data");
@@ -99,7 +92,6 @@ function getSeedData(): CmsData {
       tagline: COMPANY.tagline,
       subTagline: COMPANY.subTagline,
     },
-    galaxy: DEFAULT_GALAXY_CONFIG,
   };
 }
 
@@ -117,7 +109,6 @@ export async function getCmsData(): Promise<CmsData> {
       faqs: Array.isArray(parsed.faqs) ? parsed.faqs : seed.faqs,
       testimonials: Array.isArray(parsed.testimonials) ? parsed.testimonials : seed.testimonials,
       settings: parsed.settings ? { ...seed.settings, ...parsed.settings } : seed.settings,
-      galaxy: sanitizeGalaxyConfig(parsed.galaxy, seed.galaxy),
     };
     memoryStore = merged;
     return merged;

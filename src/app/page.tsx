@@ -4,6 +4,7 @@ import RevealLines from "@/components/RevealLines";
 import ScrubWords from "@/components/ScrubWords";
 import WorkRail from "@/components/WorkRail";
 import CtaSection from "@/components/CtaSection";
+import { TrustedLogoLoop } from "@/components/BrandLogoLoop";
 import {
   COMPANY,
   CLIENT_NAMES,
@@ -124,31 +125,10 @@ export default async function HomePage() {
         </p>
       </section>
 
-      {/* 3. TRUSTED DUAL MARQUEE */}
+      {/* 3. TRUSTED DUAL LOGO LOOP */}
       <section id="trusted" className="trusted">
         <p className="trusted-label">Trusted by 200+ brands across India &amp; UAE</p>
-        <div className="marquee" data-marquee="">
-          <div className="marquee-row" data-dir="-1">
-            <div className="marquee-track">
-              {[...rowOneClients, ...rowOneClients].map((name, i) => (
-                <React.Fragment key={`r1-${i}`}>
-                  <span className="name">{name}</span>
-                  <span className="sep" aria-hidden="true" />
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-          <div className="marquee-row" data-dir="1">
-            <div className="marquee-track">
-              {[...rowTwoClients, ...rowTwoClients].map((name, i) => (
-                <React.Fragment key={`r2-${i}`}>
-                  <span className="name">{name}</span>
-                  <span className="sep" aria-hidden="true" />
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-        </div>
+        <TrustedLogoLoop rowOne={rowOneClients} rowTwo={rowTwoClients} />
       </section>
 
       {/* 4. INTRO STATEMENT + 6-CELL MATRIX */}

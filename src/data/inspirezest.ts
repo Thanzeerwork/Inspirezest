@@ -49,6 +49,7 @@ export const COMPANY = {
     linkedin: "https://www.linkedin.com/company/inspirezest/?viewAsMember=true",
     facebook: "https://www.facebook.com/inspirezesttechnologies",
     instagram: "https://www.instagram.com/inspirezesttechnologies",
+    youtube: "https://www.youtube.com/@inspirezesttechnologies",
   },
   mission:
     "At InspireZest Technologies, our mission is to be the catalyst for your business success. We strive to provide best-in-class software solutions that exceed expectations through cutting-edge engineering, measurable growth, and compelling digital experiences.",

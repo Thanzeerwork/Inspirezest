@@ -6,11 +6,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import GalaxyBackground from "@/components/GalaxyBackground";
-import type { GalaxyConfig } from "@/lib/galaxy-config";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function LiquidEngine({ initialGalaxy }: { initialGalaxy?: GalaxyConfig }) {
+export default function LiquidEngine() {
   const pathname = usePathname();
   const isAdmin = Boolean(pathname?.startsWith("/admin"));
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -468,7 +467,7 @@ export default function LiquidEngine({ initialGalaxy }: { initialGalaxy?: Galaxy
   return (
     <>
       <div className="field" aria-hidden="true">
-        <GalaxyBackground initialConfig={initialGalaxy} />
+        <GalaxyBackground />
         <div className="bloom b1" />
         <div className="bloom b2" />
         <div className="bloom b3" />
