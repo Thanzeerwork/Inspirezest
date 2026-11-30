@@ -8,6 +8,7 @@ import Lenis from "lenis";
 import GalaxyBackground from "@/components/GalaxyBackground";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function LiquidEngine() {
   const pathname = usePathname();
@@ -22,25 +23,46 @@ export default function LiquidEngine() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    // 1. Lenis smooth scrolling synced with GSAP
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    lenis.on("scroll", ScrollTrigger.update);
-
+    // 1. Lenis smooth scrolling on fine-pointer desktops; native compositor touch scroll on mobile
+    let lenis: Lenis | null = null;
+    let tick: ((time: number) => void) | null = null;
     let scrollVel = 0;
-    lenis.on("scroll", (e: { velocity?: number }) => {
-      scrollVel = Math.min(Math.abs(e.velocity || 0) * 0.14, 10);
-    });
 
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    if (isFinePointer && !prefersReduced) {
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+
+      lenis.on("scroll", ScrollTrigger.update);
+      lenis.on("scroll", (e: { velocity?: number }) => {
+        scrollVel = Math.min(Math.abs(e.velocity || 0) * 0.14, 10);
+      });
+
+      tick = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    // Pause offscreen hero video to save mobile video decoder & GPU bandwidth while scrolling
+    const heroVideo = document.querySelector(".hero-video") as HTMLVideoElement | null;
+    let heroVideoObserver: IntersectionObserver | null = null;
+    if (heroVideo && typeof IntersectionObserver !== "undefined") {
+      heroVideoObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            heroVideo.play().catch(() => {});
+          } else {
+            heroVideo.pause();
+          }
+        },
+        { threshold: 0.01 }
+      );
+      heroVideoObserver.observe(heroVideo);
+    }
 
     // 2. Dual-layer custom cursor + ambient light + glass sheen
     let rafCursor = 0;
@@ -401,17 +423,27 @@ export default function LiquidEngine() {
       });
     }
 
-    // 6. CTA Floating Refractive Lens
+    // 6. CTA Floating Refractive Lens (desktop/fine-pointer + viewport-gated, cached dimensions)
     let rafLens = 0;
     const ctaEl = document.querySelector(".cta") as HTMLElement | null;
     const lensEl = document.querySelector(".cta-lens") as HTMLElement | null;
     let lensCleanup = () => {};
-    if (ctaEl && lensEl && !prefersReduced) {
-      let lx = ctaEl.clientWidth * 0.72;
-      let ly = ctaEl.clientHeight * 0.3;
+    if (ctaEl && lensEl && isFinePointer && !prefersReduced) {
+      let ctaW = ctaEl.clientWidth;
+      let ctaH = ctaEl.clientHeight;
+      let lensHalf = lensEl.offsetWidth / 2;
+      let lx = ctaW * 0.72;
+      let ly = ctaH * 0.3;
       let tx: number | null = null;
       let ty: number | null = null;
       let angle = 0;
+      let inView = false;
+
+      const updateBounds = () => {
+        ctaW = ctaEl.clientWidth;
+        ctaH = ctaEl.clientHeight;
+        lensHalf = lensEl.offsetWidth / 2;
+      };
 
       const onCtaMove = (e: PointerEvent) => {
         const rect = ctaEl.getBoundingClientRect();
@@ -423,25 +455,41 @@ export default function LiquidEngine() {
         ty = null;
       };
 
-      if (isFinePointer) {
-        ctaEl.addEventListener("pointermove", onCtaMove);
-        ctaEl.addEventListener("pointerleave", onCtaLeave);
-      }
+      ctaEl.addEventListener("pointermove", onCtaMove);
+      ctaEl.addEventListener("pointerleave", onCtaLeave);
+
+      const lensRo = new ResizeObserver(updateBounds);
+      lensRo.observe(ctaEl);
 
       lensEl.classList.add("on");
       const animateLens = () => {
+        rafLens = 0;
+        if (!inView) return;
         angle += 0.008;
-        const targetX = tx !== null ? tx : ctaEl.clientWidth * 0.5 + Math.cos(angle) * 220;
-        const targetY = ty !== null ? ty : ctaEl.clientHeight * 0.45 + Math.sin(angle * 1.3) * 90;
+        const targetX = tx !== null ? tx : ctaW * 0.5 + Math.cos(angle) * 220;
+        const targetY = ty !== null ? ty : ctaH * 0.45 + Math.sin(angle * 1.3) * 90;
         lx += (targetX - lx) * 0.06;
         ly += (targetY - ly) * 0.06;
-        const half = lensEl.offsetWidth / 2;
-        lensEl.style.transform = `translate3d(${lx - half}px, ${ly - half}px, 0)`;
+        lensEl.style.transform = `translate3d(${lx - lensHalf}px, ${ly - lensHalf}px, 0)`;
         rafLens = requestAnimationFrame(animateLens);
       };
-      rafLens = requestAnimationFrame(animateLens);
+
+      const lensIo = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView && !rafLens) {
+            updateBounds();
+            rafLens = requestAnimationFrame(animateLens);
+          }
+        },
+        { threshold: 0.01 }
+      );
+      lensIo.observe(ctaEl);
 
       lensCleanup = () => {
+        inView = false;
+        lensIo.disconnect();
+        lensRo.disconnect();
         ctaEl.removeEventListener("pointermove", onCtaMove);
         ctaEl.removeEventListener("pointerleave", onCtaLeave);
       };
@@ -453,12 +501,13 @@ export default function LiquidEngine() {
       cancelAnimationFrame(rafLens);
       tiltCleanup.forEach((fn) => fn());
       lensCleanup();
+      heroVideoObserver?.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("mouseleave", onPointerLeave);
       document.documentElement.classList.remove("has-pointer", "has-cursor");
       ctx.revert();
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      if (tick) gsap.ticker.remove(tick);
+      lenis?.destroy();
     };
   }, [pathname, isAdmin]);
 

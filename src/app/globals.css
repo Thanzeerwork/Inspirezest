@@ -4099,6 +4099,42 @@ html[data-theme="light"] .seg button.on {
   }
 }
 
+/* Mobile & Touch Scroll Performance Optimizations */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .grain {
+    display: none;
+  }
+  .bloom {
+    animation: none;
+    will-change: auto;
+  }
+  .b3 {
+    display: none;
+  }
+  .cursor,
+  .cursor-light {
+    display: none !important;
+  }
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--glass-bg-soft);
+  }
+  .glass::after {
+    display: none;
+  }
+  .nav-pill,
+  .dock,
+  .dock-pop,
+  .sheet-inner {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .hero-media {
+    contain: layout paint;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

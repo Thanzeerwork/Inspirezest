@@ -121,15 +121,19 @@ export default function DesignInMotion({
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
     const isTablet = () => window.innerWidth >= 768 && window.innerWidth < 1200;
     const isMobile = () => window.innerWidth < 768;
     const gridCols = () => (isMobile() ? 2 : 3);
     const camZ = () => (isMobile() ? 28 : isTablet() ? 24 : 22);
     const camFov = () => (isMobile() ? 58 : isTablet() ? 54 : 52);
     const cardAspect = 568 / 812;
+    const mobilePerf = isCoarsePointer || isMobile();
+    const helixSegs = mobilePerf ? 56 : 116;
+    const helixVerts = helixSegs + 1;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobilePerf, alpha: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobilePerf ? 1.25 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x040508, 0);
 
@@ -239,7 +243,7 @@ export default function DesignInMotion({
       `;
 
       gridTextures.forEach((tex) => {
-        const geo = new THREE.PlaneGeometry(cw, ch, 20, 12);
+        const geo = new THREE.PlaneGeometry(cw, ch, mobilePerf ? 10 : 20, mobilePerf ? 6 : 12);
         const mat = new THREE.ShaderMaterial({
           uniforms: {
             map: { value: tex },
@@ -412,7 +416,7 @@ export default function DesignInMotion({
 
     const helixMeshes = helixTextures.map((tex) => {
       const mesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(1, 1, 116, 1),
+        new THREE.PlaneGeometry(1, 1, helixSegs, 1),
         new THREE.ShaderMaterial({
           uniforms: { map: { value: tex } },
           vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
@@ -499,7 +503,13 @@ export default function DesignInMotion({
     });
 
     let resizeRaf = 0;
+    let lastResizeWidth = window.innerWidth;
     const handleResize = () => {
+      const nextWidth = window.innerWidth;
+      if (nextWidth < 1024 && Math.abs(nextWidth - lastResizeWidth) < 2) {
+        return;
+      }
+      lastResizeWidth = nextWidth;
       cancelAnimationFrame(resizeRaf);
       resizeRaf = requestAnimationFrame(() => {
         camera.fov = camFov();
@@ -532,6 +542,7 @@ export default function DesignInMotion({
     let pointerInside = false;
 
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       const rect = canvas.getBoundingClientRect();
       pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointerNdc.y = -((2 * (e.clientY - rect.top)) / rect.height) + 1;
@@ -557,8 +568,8 @@ export default function DesignInMotion({
       const cardHeightWorld = worldCardH * scale;
       const needUv = !mesh.userData.uvWritten;
 
-      for (let i = 0; i < 117; i++) {
-        const s = i / 116;
+      for (let i = 0; i < helixVerts; i++) {
+        const s = i / helixSegs;
         const ang = (startArc + s * arcLen) / xScale;
         const c = Math.cos(ang);
         const si = Math.sin(ang);
@@ -593,7 +604,7 @@ export default function DesignInMotion({
 
         for (let v = 0; v < 2; v++) {
           const halfOff = (v === 0 ? -0.5 : 0.5) * cardHeightWorld;
-          const vertIdx = 117 * v + i;
+          const vertIdx = helixVerts * v + i;
           posAttr.setXYZ(vertIdx, px + nx * halfOff, py + ny * halfOff, pz + nz * halfOff);
           if (needUv) uvAttr.setXY(vertIdx, s, v);
         }

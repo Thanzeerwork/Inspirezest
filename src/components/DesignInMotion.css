@@ -1,7 +1,7 @@
 .dim-section {
   position: relative;
   z-index: 10;
-  height: 100dvh;
+  height: 100svh;
   background-color: transparent;
   color: #ffffff;
   padding: 5.5rem 0 2.25rem;
@@ -213,6 +213,14 @@
 @media (max-width: 767px) {
   .dim-marquee-text {
     font-size: clamp(3.15rem, 13.5vw, 5rem);
+  }
+}
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .dim-cta {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.14);
   }
 }
 
