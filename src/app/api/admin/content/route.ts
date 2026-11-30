@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { getCmsData, saveCmsData, type CmsData } from "@/lib/cms";
+import { sanitizeGalaxyConfig } from "@/lib/galaxy-config";
 
 export async function GET() {
   const session = await getAdminSession();
@@ -28,6 +29,7 @@ export async function PUT(req: Request) {
       faqs: Array.isArray(patch.faqs) ? patch.faqs : current.faqs,
       testimonials: Array.isArray(patch.testimonials) ? patch.testimonials : current.testimonials,
       settings: patch.settings ? { ...current.settings, ...patch.settings } : current.settings,
+      galaxy: patch.galaxy ? sanitizeGalaxyConfig(patch.galaxy, current.galaxy) : current.galaxy,
     };
 
     const saved = await saveCmsData(updated);

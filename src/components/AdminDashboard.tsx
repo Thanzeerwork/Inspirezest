@@ -4,13 +4,16 @@ import React, { useState } from "react";
 import Link from "next/link";
 import type { CmsData, EnquiryStatus, EnquiryItem, TestimonialItem } from "@/lib/cms";
 import type { BlogPost, FaqItem, ProjectItem } from "@/data/inspirezest";
+import { GALAXY_CHANNEL_NAME, type GalaxyConfig } from "@/lib/galaxy-config";
 import ThemeToggle from "@/components/ThemeToggle";
+import AdminGalaxyPanel from "@/components/AdminGalaxyPanel";
 import {
   LayoutDashboard,
   Inbox,
   Briefcase,
   FileText,
   HelpCircle,
+  Sparkles,
   Settings,
   LogOut,
   Plus,
@@ -21,7 +24,7 @@ import {
   Lock,
 } from "lucide-react";
 
-type Tab = "overview" | "enquiries" | "portfolio" | "blog" | "faqs" | "settings";
+type Tab = "overview" | "enquiries" | "portfolio" | "blog" | "faqs" | "background" | "settings";
 
 const PROJECT_CATEGORIES: ProjectItem["category"][] = [
   "Web & E-Commerce",
@@ -149,6 +152,11 @@ export default function AdminDashboard({
       if (!res.ok) throw new Error("Failed");
       const updated = (await res.json()) as CmsData;
       setData(updated);
+      if (patch.galaxy && typeof BroadcastChannel !== "undefined") {
+        const channel = new BroadcastChannel(GALAXY_CHANNEL_NAME);
+        channel.postMessage(updated.galaxy);
+        channel.close();
+      }
       notify(message);
     } catch {
       notify("Error saving changes");
@@ -494,6 +502,7 @@ export default function AdminDashboard({
     { id: "portfolio", label: "Portfolio", icon: <Briefcase size={16} />, badge: data.projects.length },
     { id: "blog", label: "Blog", icon: <FileText size={16} />, badge: data.posts.length },
     { id: "faqs", label: "FAQs", icon: <HelpCircle size={16} />, badge: data.faqs.length },
+    { id: "background", label: "Background", icon: <Sparkles size={16} /> },
     { id: "settings", label: "Settings", icon: <Settings size={16} /> },
   ];
 
@@ -1192,7 +1201,18 @@ export default function AdminDashboard({
           </div>
         )}
 
-        {/* TAB 6: SETTINGS & TESTIMONIALS */}
+        {/* TAB 6: GALAXY BACKGROUND */}
+        {tab === "background" && (
+          <AdminGalaxyPanel
+            value={data.galaxy}
+            saving={saving}
+            onSave={(next: GalaxyConfig) =>
+              persistPatch({ galaxy: next }, "Galaxy background settings saved")
+            }
+          />
+        )}
+
+        {/* TAB 7: SETTINGS & TESTIMONIALS */}
         {tab === "settings" && (
           <div className="contact-layout">
             <div className="g-panel glass">

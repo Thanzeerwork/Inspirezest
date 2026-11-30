@@ -2,9 +2,23 @@
 
 import React, { useEffect, useState } from "react";
 import Galaxy from "@/components/Galaxy";
+import {
+  DEFAULT_GALAXY_CONFIG,
+  GALAXY_CHANNEL_NAME,
+  galaxyPropsFromConfig,
+  sanitizeGalaxyConfig,
+  type GalaxyConfig,
+} from "@/lib/galaxy-config";
 
-export default function GalaxyBackground() {
+interface GalaxyBackgroundProps {
+  initialConfig?: GalaxyConfig;
+}
+
+export default function GalaxyBackground({ initialConfig }: GalaxyBackgroundProps) {
   const [lightMode, setLightMode] = useState(false);
+  const [config, setConfig] = useState<GalaxyConfig>(() =>
+    sanitizeGalaxyConfig(initialConfig, DEFAULT_GALAXY_CONFIG)
+  );
 
   useEffect(() => {
     const syncTheme = () => {
@@ -19,31 +33,41 @@ export default function GalaxyBackground() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    let active = true;
+
+    fetch("/api/galaxy", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data) {
+          setConfig(sanitizeGalaxyConfig(data, DEFAULT_GALAXY_CONFIG));
+        }
+      })
+      .catch(() => {
+        // Keep initial config if API is unreachable
+      });
+
+    let channel: BroadcastChannel | null = null;
+    if (typeof BroadcastChannel !== "undefined") {
+      channel = new BroadcastChannel(GALAXY_CHANNEL_NAME);
+      channel.onmessage = (event) => {
+        if (event.data) {
+          setConfig(sanitizeGalaxyConfig(event.data, DEFAULT_GALAXY_CONFIG));
+        }
+      };
+    }
+
+    return () => {
+      active = false;
+      channel?.close();
+    };
+  }, []);
+
+  if (!config.enabled) return null;
+
   return (
     <Galaxy
-      starColors={
-        lightMode
-          ? ["#111114", "#27272a", "#52525b", "#71717a"]
-          : ["#ffffff", "#e4e4e7", "#a1a1aa", "#f5f5f7"]
-      }
-      density={0.95}
-      glowIntensity={lightMode ? 0.22 : 0.28}
-      flareIntensity={lightMode ? 0.55 : 0.8}
-      twinkleIntensity={0.3}
-      starSpeed={0.45}
-      speed={0.85}
-      rotationSpeed={0.05}
-      layers={4}
-      mouseInteraction
-      mouseRepulsion
-      repulsionStrength={1.8}
-      clickWarp
-      intro
-      transparent
-      lightMode={lightMode}
-      backgroundColor={lightMode ? "#f5f5f7" : "#000000"}
-      opacity={lightMode ? 0.45 : 0.78}
-      dpr={1.5}
+      {...galaxyPropsFromConfig(config, lightMode)}
       style={{ position: "absolute", inset: 0 }}
     />
   );

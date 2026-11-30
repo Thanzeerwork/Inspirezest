@@ -6,6 +6,7 @@ import PageLoader from "@/components/PageLoader";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingDock from "@/components/FloatingDock";
+import { getCmsData } from "@/lib/cms";
 
 const rethinkSans = Rethink_Sans({
   subsets: ["latin"],
@@ -20,11 +21,12 @@ export const metadata: Metadata = {
     "InspireZest Technologies Pvt. Ltd. — Strategic web development, custom ERP software, mobile apps, AI integrations, branding & digital marketing in Kollam, Kerala and Abu Dhabi, UAE.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cms = await getCmsData();
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning className={`${rethinkSans.variable} antialiased`}>
       <head>
@@ -36,7 +38,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <PageLoader />
-        <LiquidEngine />
+        <LiquidEngine initialGalaxy={cms.galaxy} />
         <Navbar />
         <main id="top" className="flex-1">
           {children}
