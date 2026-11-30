@@ -8,6 +8,12 @@ import BrandLogo from "@/components/BrandLogo";
 
 export default function Footer() {
   const pathname = usePathname();
+  const [currentYear, setCurrentYear] = React.useState<number>(new Date().getFullYear());
+
+  React.useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
+
   if (pathname?.startsWith("/admin")) return null;
   return (
     <footer className="footer">
@@ -121,7 +127,7 @@ export default function Footer() {
 
         <div className="foot-base">
           <span>
-            &copy; {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.
+            &copy; {currentYear} {COMPANY.legalName}. All rights reserved.
           </span>
           <span style={{ display: "inline-flex", gap: "18px", flexWrap: "wrap", alignItems: "center" }}>
             <span>DPIIT · Startup India · Kerala Startup Mission · MSME Recognized</span>

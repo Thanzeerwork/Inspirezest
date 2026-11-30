@@ -2,9 +2,9 @@ import React from "react";
 import Link from "next/link";
 import RevealLines from "@/components/RevealLines";
 import ScrubWords from "@/components/ScrubWords";
-import WorkRail from "@/components/WorkRail";
 import CtaSection from "@/components/CtaSection";
 import { TrustedLogoLoop } from "@/components/BrandLogoLoop";
+import DesignInMotion from "@/components/DesignInMotion";
 import {
   COMPANY,
   CLIENT_NAMES,
@@ -22,8 +22,6 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const cms = await getCmsData();
-  const featuredStack = cms.projects.slice(0, 4);
-  const railProjects = cms.projects.slice(4);
   const homePosts = cms.posts.slice(0, 3);
   const homeFaqs = cms.faqs.slice(0, 6);
   const homeTestimonials = cms.testimonials.slice(0, 3);
@@ -185,51 +183,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. WORK: STACKED STICKY CARDS + HORIZONTAL RAIL */}
-      <section id="work" className="work">
-        <div className="wrap">
-          <div className="work-head">
-            <div>
-              <span className="eyebrow">Recent Work</span>
-              <RevealLines lines={["From idea to live.", "Sites that ship."]} className="display" />
-            </div>
-            <Link href="/work" className="see-all">
-              See all <span>&rarr;</span>
-            </Link>
-          </div>
-
-          <div className="stack">
-            {featuredStack.map((project, idx) => (
-              <Link
-                key={project.id}
-                href="/work"
-                className="stack-card"
-                data-stack-card=""
-                style={{ "--i": idx } as React.CSSProperties}
-              >
-                <div className="stack-inner">
-                  <img src={project.image} alt={project.title} />
-                  <div className="stack-dim" />
-                  <span className="live-badge">Live</span>
-                  <div className="stack-cap glass">
-                    <p className="meta">{project.location}</p>
-                    <h3>{project.title}</h3>
-                    <div className="pills">
-                      {project.tags.map((tag) => (
-                        <span key={tag} className="pill">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <WorkRail projects={railProjects} />
-      </section>
+      {/* 6. WORK: SCROLL-DRIVEN 3D SHOWCASE (DESIGN IN MOTION) */}
+      <DesignInMotion id="work" images={cms.projects.map((p) => p.image)} />
 
       {/* 7. TWO LANES COMPARISON */}
       <section id="lanes" className="lanes wrap">

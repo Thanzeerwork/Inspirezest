@@ -1,0 +1,224 @@
+.dim-section {
+  position: relative;
+  z-index: 10;
+  height: 100dvh;
+  background-color: transparent;
+  color: #ffffff;
+  padding: 5.5rem 0 2.25rem;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 1024px) {
+  .dim-section {
+    padding: 5.5rem 0 2.5rem;
+  }
+}
+
+.dim-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  display: block;
+}
+
+.dim-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .dim-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+.dim-title-wrap {
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.dim-title-stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: visible;
+}
+
+.dim-marquee-text {
+  position: relative;
+  font-family: var(--font-rethink-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(4.25rem, 9.164vw, 10rem);
+  font-weight: 700;
+  line-height: 0.72;
+  letter-spacing: -0.075em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: initial;
+  color: #ffffff;
+  margin: 0;
+  will-change: transform;
+}
+
+.dim-top-word {
+  align-self: flex-start;
+  translate: -100% 0;
+}
+
+.dim-bottom-word {
+  align-self: flex-end;
+  translate: 100% 0;
+}
+
+.dim-subtitle {
+  position: relative;
+  margin: 14px auto;
+  text-align: center;
+  font-family: var(--font-rethink-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.92rem, 1.08vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.dim-spacer {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .dim-spacer {
+    display: block;
+    flex: 1;
+  }
+}
+
+.dim-bottom-bar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  position: relative;
+  z-index: 5;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .dim-bottom-bar {
+    flex-direction: row;
+    align-items: flex-end;
+    height: auto;
+  }
+}
+
+.dim-small {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.05vw, 1.125rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .dim-small {
+    text-align: left;
+  }
+}
+
+.dim-cta-wrap {
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.dim-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px 14px 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.dim-cta:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.dim-cta-text-window {
+  display: inline-block;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25em;
+}
+
+.dim-cta-text-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dim-cta:hover .dim-cta-text-reel {
+  transform: translateY(-50%);
+}
+
+.dim-cta-arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dim-cta:hover .dim-cta-arrow {
+  transform: rotate(45deg);
+}
+
+@media (max-width: 767px) {
+  .dim-marquee-text {
+    font-size: clamp(3.15rem, 13.5vw, 5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dim-top-word,
+  .dim-bottom-word {
+    translate: 0 0;
+  }
+}
