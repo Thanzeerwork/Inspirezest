@@ -2,7 +2,10 @@ import React from "react";
 import Link from "next/link";
 import RevealLines from "@/components/RevealLines";
 import CtaSection from "@/components/CtaSection";
-import { COMPANY, DIRECTORS, TRUST_BADGES, TESTIMONIALS } from "@/data/inspirezest";
+import { COMPANY, DIRECTORS, TRUST_BADGES } from "@/data/inspirezest";
+import { getCmsData } from "@/lib/cms";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "About Us | InspireZest Technologies Pvt. Ltd.",
@@ -10,7 +13,8 @@ export const metadata = {
     "Learn about InspireZest Technologies Pvt. Ltd., our leadership team Piyush Babu & Aswathy A S, our Kollam & Abu Dhabi offices, and our startup recognitions.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const cms = await getCmsData();
   return (
     <>
       <section className="sec" style={{ paddingTop: "calc(var(--nav-h) + 12vh)" }}>
@@ -116,7 +120,7 @@ export default function AboutPage() {
           <div>
             <span className="eyebrow">Client Voices</span>
             <div className="g-grid-3">
-              {TESTIMONIALS.map((t) => (
+              {cms.testimonials.map((t) => (
                 <div key={t.name} className="g-card glass" data-tilt="">
                   <p style={{ color: "var(--ink)", fontSize: "15.5px", lineHeight: 1.65 }}>
                     &ldquo;{t.quote}&rdquo;

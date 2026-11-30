@@ -1,9 +1,14 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { COMPANY } from "@/data/inspirezest";
 import BrandLogo from "@/components/BrandLogo";
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return null;
   return (
     <footer className="footer">
       <div className="wrap">
@@ -106,7 +111,12 @@ export default function Footer() {
           <span>
             &copy; {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.
           </span>
-          <span>DPIIT · Startup India · Kerala Startup Mission · MSME Recognized</span>
+          <span style={{ display: "inline-flex", gap: "18px", flexWrap: "wrap", alignItems: "center" }}>
+            <span>DPIIT · Startup India · Kerala Startup Mission · MSME Recognized</span>
+            <Link href="/admin" style={{ color: "var(--ink-2)", fontWeight: 600 }}>
+              Admin
+            </Link>
+          </span>
         </div>
       </div>
     </footer>

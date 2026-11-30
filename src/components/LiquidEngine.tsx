@@ -5,17 +5,20 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import GalaxyBackground from "@/components/GalaxyBackground";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function LiquidEngine() {
   const pathname = usePathname();
+  const isAdmin = Boolean(pathname?.startsWith("/admin"));
   const cursorRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const lightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (isAdmin) return;
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -457,11 +460,14 @@ export default function LiquidEngine() {
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, [pathname]);
+  }, [pathname, isAdmin]);
+
+  if (isAdmin) return null;
 
   return (
     <>
       <div className="field" aria-hidden="true">
+        <GalaxyBackground />
         <div className="bloom b1" />
         <div className="bloom b2" />
         <div className="bloom b3" />

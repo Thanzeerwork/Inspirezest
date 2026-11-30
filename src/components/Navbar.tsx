@@ -43,6 +43,8 @@ export default function Navbar() {
 
   const previewWork = PROJECTS.slice(0, 4);
 
+  if (pathname?.startsWith("/admin")) return null;
+
   return (
     <>
       <header

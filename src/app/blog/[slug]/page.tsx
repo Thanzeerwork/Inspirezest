@@ -4,11 +4,9 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import RevealLines from "@/components/RevealLines";
 import CtaSection from "@/components/CtaSection";
-import { BLOG_POSTS } from "@/data/inspirezest";
+import { getCmsData } from "@/lib/cms";
 
-export function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -16,7 +14,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const cms = await getCmsData();
+  const post = cms.posts.find((p) => p.slug === slug);
   if (!post) return { title: "Article | InspireZest Technologies" };
   return {
     title: `${post.title} | InspireZest Blog`,
@@ -30,10 +29,11 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const cms = await getCmsData();
+  const post = cms.posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const related = cms.posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <>

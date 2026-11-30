@@ -26,11 +26,30 @@ export default function ContactPage() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.fname.trim() || !form.email.trim()) return;
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) {
+        const json = (await res.json()) as { error?: string };
+        throw new Error(json.error || "Unable to submit enquiry.");
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : "Unable to submit enquiry.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -187,8 +206,12 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <button type="submit" className="btn btn-solid" style={{ marginTop: "8px" }}>
-                  <span>Submit Enquiry</span>
+                {submitError && (
+                  <p style={{ color: "#ff7b7b", fontSize: "14px", margin: 0 }}>{submitError}</p>
+                )}
+
+                <button type="submit" className="btn btn-solid" disabled={submitting} style={{ marginTop: "8px" }}>
+                  <span>{submitting ? "Sending..." : "Submit Enquiry"}</span>
                 </button>
               </form>
             )}

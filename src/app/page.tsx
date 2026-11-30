@@ -8,21 +8,24 @@ import {
   COMPANY,
   CLIENT_NAMES,
   CAPABILITY_CELLS,
-  PROJECTS,
   LANES_COMPARISON,
   SERVICES,
   PROCESS_STEPS,
   PROOF_STATS,
   WHY_TILES,
-  TESTIMONIALS,
-  INSIGHTS,
-  FAQS,
   TRUST_BADGES,
 } from "@/data/inspirezest";
+import { getCmsData } from "@/lib/cms";
 
-export default function HomePage() {
-  const featuredStack = PROJECTS.slice(0, 4);
-  const railProjects = PROJECTS.slice(4);
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const cms = await getCmsData();
+  const featuredStack = cms.projects.slice(0, 4);
+  const railProjects = cms.projects.slice(4);
+  const homePosts = cms.posts.slice(0, 3);
+  const homeFaqs = cms.faqs.slice(0, 6);
+  const homeTestimonials = cms.testimonials.slice(0, 3);
   const rowOneClients = CLIENT_NAMES.slice(0, 11);
   const rowTwoClients = CLIENT_NAMES.slice(11);
 
@@ -59,7 +62,7 @@ export default function HomePage() {
           />
 
           <p className="hero-sub hero-in" style={{ "--di": 2 } as React.CSSProperties}>
-            {COMPANY.subTagline}
+            {cms.settings.subTagline}
           </p>
 
           <div className="hero-ctas hero-in" style={{ "--di": 3 } as React.CSSProperties}>
@@ -463,7 +466,7 @@ export default function HomePage() {
         <div style={{ marginTop: "6vh" }}>
           <span className="eyebrow">Happy Clients</span>
           <div className="g-grid-3">
-            {TESTIMONIALS.slice(0, 3).map((t) => (
+            {homeTestimonials.map((t) => (
               <div key={t.name} className="g-card glass" data-tilt="">
                 <p style={{ color: "var(--ink)", fontSize: "16px", lineHeight: 1.65 }}>
                   &ldquo;{t.quote}&rdquo;
@@ -488,8 +491,8 @@ export default function HomePage() {
         </div>
 
         <div className="posts">
-          {INSIGHTS.map((post) => (
-            <Link key={post.title} href={post.href} className="post">
+          {homePosts.map((post) => (
+            <Link key={post.slug} href={`/blog/${post.slug}`} className="post">
               <div className="post-media">
                 <img src={post.image} alt={post.title} />
               </div>
@@ -516,7 +519,7 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="faq-list">
-          {FAQS.slice(0, 6).map((item, idx) => (
+          {homeFaqs.map((item, idx) => (
             <details key={idx} className="qa glass" open={idx === 0}>
               <summary>
                 <span>{item.q}</span>

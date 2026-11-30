@@ -2,11 +2,15 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { COMPANY } from "@/data/inspirezest";
 import { MessageCircle, Phone, X } from "lucide-react";
 
 export default function FloatingDock() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <div className="dock glass">

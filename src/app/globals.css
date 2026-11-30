@@ -4038,6 +4038,67 @@ html[data-theme="light"] .seg button.on {
   text-align: right;
 }
 
+/* Admin Portal Styles */
+.admin-login-wrap {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.admin-login-card {
+  width: min(460px, 100%);
+}
+
+.admin-shell {
+  padding-top: 48px;
+  padding-bottom: 84px;
+}
+
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.admin-tabs-wrap {
+  margin-bottom: 28px;
+  overflow-x: auto;
+}
+
+.admin-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+}
+
+.admin-item-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+@media (max-width: 760px) {
+  .admin-shell {
+    padding-top: 24px;
+    padding-bottom: 56px;
+  }
+  .admin-list-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
