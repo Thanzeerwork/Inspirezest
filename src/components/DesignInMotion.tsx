@@ -493,6 +493,7 @@ export default function DesignInMotion({
       end: `+=${pinDistance}`,
       pin: true,
       pinSpacing: true,
+      refreshPriority: 1,
       markers: false,
       anticipatePin: 1,
       onUpdate: () => {

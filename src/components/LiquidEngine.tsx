@@ -318,29 +318,41 @@ export default function LiquidEngine() {
         }
       });
 
-      // Sticky Process Steps Reel & Bar
+      // Sticky Process Steps Reel & Bar (IntersectionObserver immune to upstream pin offsets)
+      const stepObservers: IntersectionObserver[] = [];
       document.querySelectorAll("[data-steps]").forEach((section) => {
         const steps = Array.from(section.querySelectorAll("[data-step]"));
         const reel = section.querySelector("[data-step-reel]") as HTMLElement | null;
         const bar = section.querySelector("[data-step-bar]") as HTMLElement | null;
         const count = steps.length || 1;
+        let currentIndex = 0;
 
         const setActive = (index: number) => {
+          currentIndex = index;
           steps.forEach((s, i) => s.classList.toggle("is-active", i === index));
           if (reel) reel.style.transform = `translateY(${-(100 * index) / count}%)`;
           if (bar) bar.style.width = `${((index + 1) * 100) / count}%`;
         };
 
-        steps.forEach((stepEl, i) => {
-          ScrollTrigger.create({
-            trigger: stepEl,
-            start: "top 60%",
-            end: "bottom 60%",
-            onToggle: (self) => {
-              if (self.isActive) setActive(i);
+        if (typeof IntersectionObserver !== "undefined" && steps.length) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              let bestIdx = -1;
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  const idx = steps.indexOf(entry.target);
+                  if (idx > bestIdx) bestIdx = idx;
+                }
+              }
+              if (bestIdx !== -1 && bestIdx !== currentIndex) {
+                setActive(bestIdx);
+              }
             },
-          });
-        });
+            { rootMargin: "-40% 0px -40% 0px", threshold: 0 }
+          );
+          steps.forEach((stepEl) => io.observe(stepEl));
+          stepObservers.push(io);
+        }
 
         setActive(0);
       });
@@ -362,7 +374,14 @@ export default function LiquidEngine() {
           }
         );
       });
+
+      return () => {
+        stepObservers.forEach((io) => io.disconnect());
+      };
     });
+
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
 
     // 4. Dual Opposing Marquee RAF
     const marqueeRows = Array.from(document.querySelectorAll(".marquee-row")).map((row) => ({
